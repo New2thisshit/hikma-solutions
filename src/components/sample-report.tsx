@@ -40,19 +40,19 @@ export default function SampleReport() {
   return (
     <div className="report">
       <div className="report__head">
-        <p className="report__title">Security check: example-dental.co.za</p>
-        <p className="muted" style={{ margin: 0 }}>
-          5 problems, worst first
-        </p>
+        <p className="sub">Security check: example-dental.co.za</p>
+        <p className="soft">5 problems, worst first</p>
       </div>
       {findings.map((f, i) => (
-        <details key={f.title} className="finding" open={i === 0}>
+        <details key={f.title} className="fold" open={i === 0}>
           <summary>
-            <span className={`sev sev--${f.severity}`}>{f.label}</span>
-            <span>{f.title}</span>
-            <span className="finding__toggle" aria-hidden="true" />
+            <span>
+              <span className={`sev sev--${f.severity}`}>{f.label}</span>
+              <br />
+              {f.title}
+            </span>
           </summary>
-          <div className="finding__body">
+          <div className="fold__in stack">
             <p>
               <strong>Why it matters: </strong>
               {f.risk}

@@ -216,6 +216,16 @@ export const redirectApp = {
   ],
 };
 
+export const beatBus = {
+  title: "Beat Bus",
+  copy: "My own Android game. Every bus plays an instrument, so clearing the traffic jam builds a song. In final testing before it goes on Google Play.",
+  screens: [
+    { src: "/work/beat-bus-match.webp", alt: "Beat Bus level 36, with a crowd waiting for coloured buses" },
+    { src: "/work/beat-bus-drop.webp", alt: "Beat Bus level 26, with a bus leaping over the traffic" },
+    { src: "/work/beat-bus-music.webp", alt: "Beat Bus jukebox with eight unlocked songs" },
+  ],
+};
+
 export const work: WorkItem[] = [
   {
     slug: "sa-radio",

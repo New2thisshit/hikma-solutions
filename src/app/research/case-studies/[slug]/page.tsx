@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { A, PageHead, Section } from "@/components/ui";
 import { caseStudies } from "@/lib/research";
 
 export function generateStaticParams() {
@@ -34,23 +34,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <section className="band-dark page-hero">
-        <div className="wrap">
-          <p className="kicker">
-            <Link href="/research#portfolio" style={{ color: "inherit" }}>
-              Research portfolio
-            </Link>
-          </p>
-          <h1 className="display h1" style={{ maxWidth: "52rem", fontSize: "clamp(2rem, 4.6vw, 3.4rem)" }}>
-            {study.title}
-          </h1>
-          <p className="lede muted" style={{ marginTop: "1.5rem" }}>{study.summary}</p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap case-study">
-          <dl className="field-list case-study__facts">
+      <PageHead tone="night" title={<span className="head">{study.title}</span>} lede={study.summary} />
+      <Section tone="paper">
+        <div className="cols">
+          <dl className="facts facts--tight stick">
             {facts.map((f) => (
               <div key={f.label}>
                 <dt>{f.label}</dt>
@@ -58,35 +45,30 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             ))}
           </dl>
-
-          <div className="case-study__body">
+          <div className="legal">
             {study.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="h3">{section.heading}</h2>
+                <h2 className="sub">{section.heading}</h2>
                 {section.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
                 {section.code ? (
-                  <pre className="case-study__code">
+                  <pre tabIndex={0}>
                     <code>{section.code}</code>
                   </pre>
                 ) : null}
               </section>
             ))}
-            <section>
-              <h2 className="h3">What I learned</h2>
-              {study.learned.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </section>
-            <p style={{ marginTop: "2.5rem" }}>
-              <Link className="text-link" href="/research#portfolio">
-                Back to the research portfolio
-              </Link>
+            <h2 className="sub">What I learned</h2>
+            {study.learned.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p style={{ marginTop: "3rem" }}>
+              <A href="/research#portfolio">Back to the research portfolio</A>
             </p>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

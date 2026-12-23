@@ -1,12 +1,10 @@
-export default function LogoMark({ size = 36 }: { size?: number }) {
+/** An astrolabe in three strokes: the rim, the sun's path and the pointer. */
+export default function LogoMark({ size = 34 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="12" fill="#f4a51c" />
-      <polygon
-        points="32,8 39,15 49,15 49,25 56,32 49,39 49,49 39,49 32,56 25,49 15,49 15,39 8,32 15,25 15,15 25,15"
-        fill="#1c2245"
-      />
-      <rect x="25" y="25" width="14" height="14" fill="#f4a51c" transform="rotate(45 32 32)" />
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" fill="none">
+      <circle cx="32" cy="32" r="28.5" stroke="currentColor" strokeWidth="5" />
+      <circle cx="37.6" cy="26.4" r="16.5" stroke="currentColor" strokeWidth="4" />
+      <path d="M11 53 53 11" stroke="#d92d17" strokeWidth="6" strokeLinecap="round" />
     </svg>
   );
 }

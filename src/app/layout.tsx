@@ -1,33 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Link from "next/link";
 import Script from "next/script";
-import LogoMark from "@/components/logo-mark";
-import SiteNav from "@/components/site-nav";
+import SiteHeader from "@/components/site-header";
+import { A } from "@/components/ui";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import "./globals.css";
 
-const unbounded = localFont({
-  src: "../fonts/unbounded-latin-wght-normal.woff2",
-  variable: "--font-unbounded",
-  weight: "200 900",
+const display = localFont({
+  src: "../fonts/ysabeau-latin-wght-normal.woff2",
+  variable: "--font-display",
+  weight: "1 1000",
   display: "swap",
 });
 
-const hanken = localFont({
-  src: "../fonts/hanken-grotesk-latin-wght-normal.woff2",
-  variable: "--font-hanken",
-  weight: "100 900",
+const body = localFont({
+  src: "../fonts/instrument-sans-latin-wght-normal.woff2",
+  variable: "--font-body",
+  weight: "400 700",
   display: "swap",
+});
+
+const arabic = localFont({
+  src: "../fonts/reem-kufi-arabic-500-normal.woff2",
+  variable: "--font-arabic",
+  weight: "500",
+  display: "swap",
+  preload: false,
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hikmasolutions.co.za";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Hikma Solutions | Software, mobile apps and security research in Durban",
+  title: "Hikma Solutions | Software, websites and security testing in Durban",
   description:
-    "A Durban software studio: custom software, mobile apps and websites, security testing, and authorised security research.",
+    "A Durban software studio. I build software, apps and websites, and I test their security by trying to break in, with your written permission.",
   icons: {
     icon: ["/favicon.ico", "/favicon-32x32.png", "/favicon-16x16.png"],
     apple: "/apple-touch-icon.png",
@@ -35,19 +42,63 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: {
     title: "Hikma Solutions",
-    description: "I build your website. Then I try to hack it.",
+    description: "By day I build it. By night I break in.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Hikma Solutions",
-    description: "I build your website. Then I try to hack it.",
+    description: "By day I build it. By night I break in.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c2245",
+  themeColor: "#b3d0e2",
 };
+
+const footer: { title: string; links: [string, string][] }[] = [
+  {
+    title: "Software",
+    links: [
+      ["Custom software", "/services#software"],
+      ["Mobile apps", "/services#mobile"],
+      ["Websites", "/services#web"],
+    ],
+  },
+  {
+    title: "Security",
+    links: [
+      ["Security check", "/security#health-check"],
+      ["Break-in test", "/security#pentest"],
+      ["Fix and lock down", "/security#hardening"],
+      ["Monthly check-up", "/security#watch"],
+    ],
+  },
+  {
+    title: "Research",
+    links: [
+      ["Security research", "/research"],
+      ["Disclosure policy", "/responsible-disclosure"],
+      ["security.txt", "/.well-known/security.txt"],
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      ["Work", "/work"],
+      ["About", "/about"],
+      ["Redirect app", "https://redirect.hikmasolutions.co.za"],
+      ["Privacy", "/privacy"],
+    ],
+  },
+  {
+    title: "Talk to me",
+    links: [
+      [`WhatsApp ${siteConfig.phone}`, whatsappLink("Hi Hikma, I'd like to talk about ")],
+      [siteConfig.email, `mailto:${siteConfig.email}`],
+    ],
+  },
+];
 
 export default function RootLayout({
   children,
@@ -55,7 +106,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
-  const whatsappHref = whatsappLink("Hi Hikma, I'd like to talk about ");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -81,7 +131,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en-ZA" className={`${unbounded.variable} ${hanken.variable}`}>
+    <html lang="en-ZA" className={`${display.variable} ${body.variable} ${arabic.variable}`}>
       <body>
         {plausibleDomain ? (
           <Script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" />
@@ -94,80 +144,37 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="site-header">
-          <div className="wrap site-header__bar">
-            <Link href="/" className="brand" aria-label="Hikma Solutions home">
-              <LogoMark />
-              <span>Hikma Solutions</span>
-            </Link>
-            <SiteNav whatsappHref={whatsappHref} />
-          </div>
-        </header>
-
+        <SiteHeader />
         <main id="main">{children}</main>
-
-        <footer className="site-footer">
-          <div className="wrap footer-grid">
-            <div>
-              <Link href="/" className="brand" aria-label="Hikma Solutions home">
-                <LogoMark size={32} />
-                <span style={{ color: "var(--on-dark)" }}>Hikma Solutions</span>
-              </Link>
-              <p className="muted" style={{ maxWidth: "22rem", marginTop: "1.25rem" }}>
-                A small software studio in Durban. Custom software, mobile apps and
-                websites, plus security testing and authorised security research.
+        <footer className="footer" data-tone="night">
+          <div className="wrap">
+            <div className="footer__grid">
+              {footer.map((group) => (
+                <div key={group.title}>
+                  <h2>{group.title}</h2>
+                  <ul>
+                    {group.links.map(([label, href]) => (
+                      <li key={href}>
+                        <A href={href} className="">
+                          {label}
+                        </A>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="footer__name" aria-hidden="true">
+              Hikma Solutions
+            </p>
+            <div className="footer__base">
+              <p>
+                © {new Date().getFullYear()} {siteConfig.legalName}
+                {siteConfig.registrationNumber ? `, reg. no. ${siteConfig.registrationNumber}` : ""}. Registered in
+                South Africa.
               </p>
+              <p>I only test systems with the owner&rsquo;s written permission.</p>
             </div>
-            <div>
-              <h2>Services</h2>
-              <ul>
-                <li><Link href="/services#software">Custom software</Link></li>
-                <li><Link href="/services#mobile">Mobile apps</Link></li>
-                <li><Link href="/services#web">Websites</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h2>Security</h2>
-              <ul>
-                <li><Link href="/security#health-check">Security check</Link></li>
-                <li><Link href="/security#pentest">Break-in test</Link></li>
-                <li><Link href="/security#hardening">Fix and lock down</Link></li>
-                <li><Link href="/security#watch">Monthly check-up</Link></li>
-              </ul>
-              <h2 style={{ marginTop: "1.75rem" }}>Research</h2>
-              <ul>
-                <li><Link href="/research">Security research</Link></li>
-                <li><Link href="/responsible-disclosure">Disclosure policy</Link></li>
-                <li><a href="/.well-known/security.txt">security.txt</a></li>
-              </ul>
-            </div>
-            <div>
-              <h2>Talk to me</h2>
-              <ul>
-                <li>
-                  <a href={whatsappHref} target="_blank" rel="noreferrer">
-                    WhatsApp {siteConfig.phone}
-                  </a>
-                </li>
-                <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-                <li className="muted">{siteConfig.location}</li>
-              </ul>
-              <h2 style={{ marginTop: "1.75rem" }}>Work</h2>
-              <ul>
-                <li><Link href="/work">Things I&rsquo;ve built</Link></li>
-                <li><a href="https://redirect.hikmasolutions.co.za" target="_blank" rel="noreferrer">Redirect app</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="wrap footer-base">
-            <p style={{ margin: 0 }}>
-              © {new Date().getFullYear()} {siteConfig.legalName}
-              {siteConfig.registrationNumber ? `, reg. no. ${siteConfig.registrationNumber}` : ""}. Registered in South Africa.
-            </p>
-            <p style={{ margin: 0 }}>
-              I only test systems with the owner&rsquo;s written permission.{" "}
-              <Link href="/privacy">Privacy</Link>
-            </p>
           </div>
         </footer>
       </body>
