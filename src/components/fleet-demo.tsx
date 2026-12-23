@@ -123,8 +123,8 @@ export default function FleetDemo() {
 
         {vehicle.status === "Out on a trip" ? (
           <div className="fleet__step">
-            <p style={{ margin: 0 }}>This vehicle is out on a trip.</p>
-            <button type="button" className="btn btn-saffron" onClick={endTrip}>
+            <p>This vehicle is out on a trip.</p>
+            <button type="button" className="btn btn--red" onClick={endTrip}>
               End trip
             </button>
           </div>
@@ -137,7 +137,7 @@ export default function FleetDemo() {
                 {c}
               </label>
             ))}
-            <button type="button" className={`btn ${allOk ? "btn-saffron" : "btn-line"}`} onClick={submit}>
+            <button type="button" className={`btn ${allOk ? "btn--red" : "btn--line"}`} onClick={submit}>
               {allOk ? "Start trip" : "Report a problem"}
             </button>
             {!allOk ? (
@@ -152,7 +152,7 @@ export default function FleetDemo() {
 
       <div className="fleet__board" aria-label="Supervisor's screen">
         <div className="fleet__board-head">
-          <p className="fleet__label" style={{ margin: 0 }}>Supervisor&rsquo;s screen</p>
+          <p className="fleet__label">Supervisor&rsquo;s screen</p>
           <button type="button" className="fleet__reset" onClick={reset}>
             Start over
           </button>
@@ -162,7 +162,7 @@ export default function FleetDemo() {
             <li key={v.id}>
               <span>
                 <strong>{v.name}</strong>
-                <span className="muted"> {v.reg}</span>
+                <span className="soft"> {v.reg}</span>
               </span>
               <span className={`fleet__status fleet__status--${v.status === "Available" ? "ok" : v.status === "Out on a trip" ? "out" : "bad"}`}>
                 {v.status}
@@ -170,13 +170,13 @@ export default function FleetDemo() {
             </li>
           ))}
         </ul>
-        <p className="fleet__label" style={{ marginTop: "1.25rem" }}>Today</p>
+        <p className="fleet__label" style={{ marginTop: "2rem" }}>Today</p>
         <ul className="fleet__log">
           {log.map((e) => {
             const v = vehicles.find((x) => x.id === e.vehicleId)!;
             return (
               <li key={e.id} className={e.flagged ? "is-flagged" : undefined}>
-                <span className="muted fleet__time">{e.time}</span>
+                <span className="soft fleet__time">{e.time}</span>
                 <span>
                   <strong>{v.name}.</strong> {e.text}
                 </span>

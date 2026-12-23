@@ -1,5 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="12" fill="#F4A51C"/>
-  <polygon points="32,8 39,15 49,15 49,25 56,32 49,39 49,49 39,49 32,56 25,49 15,49 15,39 8,32 15,25 15,15 25,15" fill="#1C2245"/>
-  <rect x="25" y="25" width="14" height="14" fill="#F4A51C" transform="rotate(45 32 32)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#cfe1ec"/><circle cx="32" cy="32" r="22.5" stroke="#14181a" stroke-width="4.5"/><circle cx="36.4" cy="27.6" r="13" stroke="#14181a" stroke-width="3.6"/><path d="M14 50 50 14" stroke="#d92d17" stroke-width="5.5" stroke-linecap="round"/></svg>

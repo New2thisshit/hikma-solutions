@@ -98,30 +98,30 @@ export default function ContactForm({ defaultService }: { defaultService?: strin
   };
 
   return (
-    <form onSubmit={sendWhatsApp} style={{ display: "grid", gap: "1.25rem" }}>
+    <form onSubmit={sendWhatsApp} className="form">
       <label className="hp-field" aria-hidden="true">
         Leave this empty
         <input tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")} />
       </label>
-      <div style={{ display: "grid", gap: "1.25rem", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))" }}>
+      <div className="form__row">
         <label className="field">
           Your name
           <input value={form.name} onChange={update("name")} autoComplete="name" required />
         </label>
         <label className="field">
-          <span>
-          Email <span className="muted" style={{ fontWeight: 400 }}>(only needed to send by email)</span>
-        </span>
+            <span>
+            Email <small>(only needed to send by email)</small>
+          </span>
           <input type="email" value={form.email} onChange={update("email")} autoComplete="email" />
         </label>
       </div>
       <label className="field">
         <span>
-          Business name <span className="muted" style={{ fontWeight: 400 }}>(optional)</span>
+          Business name <small>(optional)</small>
         </span>
         <input value={form.company} onChange={update("company")} autoComplete="organization" />
       </label>
-      <div style={{ display: "grid", gap: "1.25rem", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))" }}>
+      <div className="form__row">
         <label className="field">
           What do you need?
           <select value={form.service} onChange={update("service")}>
@@ -148,20 +148,20 @@ export default function ContactForm({ defaultService }: { defaultService?: strin
           required
         />
       </label>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
-        <button type="submit" className="btn btn-saffron">
+      <div className="actions">
+        <button type="submit" className="btn btn--red">
           Send on WhatsApp
         </button>
-        <button type="button" className="btn btn-line" onClick={sendEmail} disabled={status === "sending"}>
+        <button type="button" className="btn btn--line" onClick={sendEmail} disabled={status === "sending"}>
           {status === "sending" ? "Sending email…" : "Send by email"}
         </button>
       </div>
-      <p className="muted" style={{ margin: 0, fontSize: "0.9375rem" }}>
-        I only use your details to reply. <a className="text-link" href="/privacy">Privacy</a>
+      <p className="soft">
+        I only use your details to reply. <a className="link" href="/privacy">Privacy</a>
       </p>
-      <p role="status" aria-live="polite" style={{ margin: 0, fontWeight: 600 }}>
+      <p role="status" aria-live="polite" style={{ fontWeight: 600 }}>
         {status === "sent" ? "Sent. I’ll reply to the email address you gave." : null}
-        {status === "error" ? <span style={{ color: "var(--danger)" }}>{error}</span> : null}
+        {status === "error" ? <span className="form__error">{error}</span> : null}
       </p>
     </form>
   );

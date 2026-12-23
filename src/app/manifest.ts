@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Hikma",
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f6f2",
-    theme_color: "#1c2245",
+    background_color: "#cfe1ec",
+    theme_color: "#b3d0e2",
     icons: [
       {
         src: "/android-chrome-192x192.png",

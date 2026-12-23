@@ -1,33 +1,25 @@
 import type { Offer } from "@/lib/site";
 import { whatsappLink } from "@/lib/site";
+import { A } from "./ui";
 
-export default function OfferDetail({ offer }: { offer: Offer }) {
+export default function OfferDetail({ offer, as: Heading = "h2" }: { offer: Offer; as?: "h2" | "h3" }) {
   return (
-    <article id={offer.slug} className="offer-detail">
-      <div>
-        <h2 className="display offer-detail__name">{offer.name}</h2>
-        <dl className="offer-meta">
-          <dt>Price</dt>
-          <dd>{offer.price}</dd>
-          <dt>How long</dt>
-          <dd className="muted">{offer.timeline}</dd>
-        </dl>
-        <p className="prose-measure" style={{ marginTop: "1rem", fontSize: "1.125rem" }}>
-          {offer.summary}
+    <article id={offer.slug} className="offer">
+      <div className="stack">
+        <Heading className="head">{offer.name}</Heading>
+        <p className="offer__price">
+          {offer.price}
+          <br />
+          <span className="soft">{offer.timeline}</span>
         </p>
-        <a
-          className="btn btn-ink"
-          style={{ marginTop: "1.5rem" }}
-          href={whatsappLink(offer.ask)}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <p className="text">{offer.summary}</p>
+        <A className="btn btn--line" href={whatsappLink(offer.ask)}>
           WhatsApp me about this
-        </a>
+        </A>
       </div>
       <div>
-        <p style={{ fontWeight: 700, margin: "0 0 1rem" }}>What you get</p>
-        <ul className="check-list">
+        <p className="sub">What you get</p>
+        <ul className="ticks" style={{ marginTop: "0.75rem" }}>
           {offer.includes.map((item) => (
             <li key={item}>{item}</li>
           ))}

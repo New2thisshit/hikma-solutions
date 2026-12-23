@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead, Section } from "@/components/ui";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,25 +12,17 @@ const support = "support@hikmasolutions.co.za";
 export default function BeatBusPrivacyPage() {
   return (
     <>
-      <section className="band-dark page-hero">
-        <div className="wrap">
-          <h1 className="display h1">Beat Bus privacy policy</h1>
-          <p className="lede muted" style={{ marginTop: "1.5rem" }}>
-            Your game stays on your phone. The ads come from Google, and Google
-            collects what it needs to show them.
-          </p>
-        </div>
-      </section>
+      <PageHead tone="day" title="Beat Bus privacy policy" lede={<>Your game stays on your phone. The ads come from Google, and Google collects what it needs to show them.</>} />
 
-      <section className="section">
-        <div className="wrap legal">
+      <Section tone="paper">
+        <div className="legal">
           <p>Last updated: 22 December 2026</p>
           <p>
             Beat Bus is a mobile game made by {siteConfig.legalName}, {siteConfig.location}.
             This page explains what happens to information when you play it.
           </p>
 
-          <h2 className="h3">What the game itself keeps</h2>
+          <h2 className="sub">What the game itself keeps</h2>
           <p>
             Your level, coins, settings and items are saved on your phone. We do not
             run a server for the game, there are no accounts, and we never receive this
@@ -37,7 +30,7 @@ export default function BeatBusPrivacyPage() {
             your Google account so you can restore it on a new phone.
           </p>
 
-          <h2 className="h3">Ads</h2>
+          <h2 className="sub">Ads</h2>
           <p>
             Beat Bus shows ads from Google AdMob. To show, measure and protect ads,
             Google&rsquo;s software collects:
@@ -51,12 +44,12 @@ export default function BeatBusPrivacyPage() {
           <p>
             Google and its advertising partners use this for advertising, analytics and
             fraud prevention. It is encrypted while it is sent. Read{" "}
-            <a className="text-link" href="https://policies.google.com/technologies/partner-sites">
+            <a className="link" href="https://policies.google.com/technologies/partner-sites">
               how Google uses information from apps that use its services
             </a>.
           </p>
 
-          <h2 className="h3">Your choices</h2>
+          <h2 className="sub">Your choices</h2>
           <ul>
             <li>
               Where the law asks for it, the game asks for your consent before it shows
@@ -73,43 +66,43 @@ export default function BeatBusPrivacyPage() {
             </li>
           </ul>
 
-          <h2 className="h3">Purchases</h2>
+          <h2 className="sub">Purchases</h2>
           <p>
             Google Play handles every payment. We never see your card or bank details.
             The game only learns which items you bought so that it can give them to you.
           </p>
 
-          <h2 className="h3">Notifications</h2>
+          <h2 className="sub">Notifications</h2>
           <p>
             If you say yes to the daily gift reminder, your phone creates it by itself.
             Nothing is sent to us, and you can turn it off in Settings.
           </p>
 
-          <h2 className="h3">Children</h2>
+          <h2 className="sub">Children</h2>
           <p>
             Beat Bus is meant for people aged 13 and over. We do not knowingly collect
             information from younger children. If you think a child has given us
             information, write to{" "}
-            <a className="text-link" href={`mailto:${support}`}>{support}</a>.
+            <a className="link" href={`mailto:${support}`}>{support}</a>.
           </p>
 
-          <h2 className="h3">Deleting your information</h2>
+          <h2 className="sub">Deleting your information</h2>
           <p>
             Uninstalling the game removes everything it saved on your phone. To ask Google
             about information collected for ads, use{" "}
-            <a className="text-link" href="https://myaccount.google.com/data-and-privacy">
+            <a className="link" href="https://myaccount.google.com/data-and-privacy">
               your Google account&rsquo;s privacy page
             </a>.
           </p>
 
-          <h2 className="h3">Changes and contact</h2>
+          <h2 className="sub">Changes and contact</h2>
           <p>
             If this policy changes, the new version appears on this page with a new date.
             Questions? Write to{" "}
-            <a className="text-link" href={`mailto:${support}`}>{support}</a>.
+            <a className="link" href={`mailto:${support}`}>{support}</a>.
           </p>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

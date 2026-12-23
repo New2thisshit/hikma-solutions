@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import OfferDetail from "@/components/offer-detail";
+import { A, PageHead, Section } from "@/components/ui";
 import { buildOffers, serviceGroups, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,89 +12,57 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="band-dark page-hero">
-        <div className="wrap">
-          <h1 className="display h1" style={{ maxWidth: "52rem" }}>
-            Software, mobile apps and websites
-          </h1>
-          <p className="lede muted" style={{ marginTop: "1.5rem" }}>
-            I build systems that replace spreadsheets, apps people actually open,
-            and websites that bring in work. Every price is a starting point, and
-            you get a fixed quote before I start.
-          </p>
-          <nav className="jump-links" aria-label="Services on this page">
-            {serviceGroups.map((g) => (
-              <a key={g.slug} href={`#${g.slug}`}>
-                {g.title}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <PageHead
+        art="/art/day.webp"
+        title="Software, apps and websites"
+        lede="I build systems that replace spreadsheets, apps people actually open, and websites that bring in work. Every price is a starting point, and you get a fixed quote before I start."
+      >
+        <nav className="jump" aria-label="Services on this page">
+          {serviceGroups.map((g) => (
+            <a key={g.slug} href={`#${g.slug}`}>
+              {g.title}
+            </a>
+          ))}
+        </nav>
+      </PageHead>
 
       {serviceGroups.map((group, i) => (
-        <section
-          key={group.slug}
-          id={group.slug}
-          className={`section ${i % 2 === 1 ? "band-sunk" : ""}`}
-          style={{ scrollMarginTop: "1rem" }}
-        >
-          <div className="wrap">
-            <div className="split">
-              <h2 className="display h2">{group.title}</h2>
-              <div style={{ alignSelf: "center" }}>
-                <p className="prose-measure" style={{ margin: 0, fontSize: "1.125rem" }}>
-                  {group.intro}
-                </p>
-                <Link
-                  className="text-link"
-                  href={group.proof.href}
-                  target={group.proof.href.startsWith("http") ? "_blank" : undefined}
-                  rel={group.proof.href.startsWith("http") ? "noreferrer" : undefined}
-                  style={{ display: "inline-block", marginTop: "1rem" }}
-                >
-                  {group.proof.label}
-                </Link>
-              </div>
-            </div>
-            <div style={{ marginTop: "2.5rem" }}>
-              {group.offers.map((slug) => {
-                const offer = buildOffers.find((o) => o.slug === slug)!;
-                return <OfferDetail key={slug} offer={offer} />;
-              })}
+        <Section key={group.slug} id={group.slug} tone={i % 2 ? "day" : "paper"}>
+          <div className="cols" style={{ paddingBottom: "clamp(2.5rem, 5vw, 5rem)" }}>
+            <h2 className="title">{group.title}</h2>
+            <div className="stack" style={{ alignSelf: "end" }}>
+              <p className="lede">{group.intro}</p>
+              <p>
+                <A href={group.proof.href}>{group.proof.label}</A>
+              </p>
             </div>
           </div>
-        </section>
+          {group.offers.map((slug) => (
+            <OfferDetail key={slug} as="h3" offer={buildOffers.find((o) => o.slug === slug)!} />
+          ))}
+        </Section>
       ))}
 
-      <section className="section band-dark">
-        <div className="wrap split">
-          <h2 className="display h2">Every build gets attacked once. By me.</h2>
-          <div style={{ alignSelf: "center" }}>
-            <p className="prose-measure" style={{ marginTop: 0, fontSize: "1.125rem" }}>
-              Before anything goes live, I test it like an attacker would. Two-step
-              login, backups and security settings are part of the build. You
-              don&rsquo;t pay extra for the basics.
+      <Section tone="night">
+        <div className="cols">
+          <h2 className="title">Every build gets attacked once. By me.</h2>
+          <div className="stack" style={{ alignSelf: "end" }}>
+            <p className="lede">
+              Before anything goes live, I test it like an attacker would. Two-step login, backups and security
+              settings are part of the build. You don&rsquo;t pay extra for the basics.
             </p>
-            <p className="muted prose-measure">
-              Need security work on something you already have?
-            </p>
-            <div className="hero__actions" style={{ marginTop: "1rem" }}>
-              <Link className="btn btn-saffron" href="/security">
-                Security services
-              </Link>
-              <a
-                className="btn btn-line"
-                href={whatsappLink("Hi Hikma, which service is right for me? ")}
-                target="_blank"
-                rel="noreferrer"
-              >
+            <p className="soft">Need security work on something you already have?</p>
+            <div className="actions">
+              <A className="btn btn--red" href="/security">
+                Security testing
+              </A>
+              <A className="btn btn--line" href={whatsappLink("Hi Hikma, which service is right for me? ")}>
                 Not sure? Ask me
-              </a>
+              </A>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }
